@@ -137,7 +137,7 @@ export function DroppableMealPeriod({
                 <GripVertical className="h-4 w-4 text-muted-foreground group-hover:text-primary transition-colors flex-shrink-0" />
 
                 <div className="flex-1 min-w-0">
-                  <p className="font-medium text-sm truncate">{menuRecipe.recipe.name}</p>
+                  <p className="font-medium text-sm break-words">{menuRecipe.recipe.name}</p>
                   <p className="text-xs text-muted-foreground capitalize">{menuRecipe.recipe.category}</p>
                 </div>
 

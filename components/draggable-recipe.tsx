@@ -38,16 +38,16 @@ export function DraggableRecipe({ recipe, isDragging, onAddToMeal, showAddButton
         isDragging && "opacity-50 scale-95",
       )}
     >
-      <GripVertical className="h-4 w-4 text-muted-foreground group-hover:text-primary transition-colors" />
+      <GripVertical className="h-4 w-4 text-muted-foreground group-hover:text-primary transition-colors flex-shrink-0" />
 
       <div className="flex-1 min-w-0">
-        <div className="flex items-center gap-2 mb-1">
-          <p className="font-medium text-sm truncate">{recipe.name}</p>
-          <Badge variant="outline" className="text-xs capitalize">
+        <div className="flex items-center gap-2 mb-1 flex-wrap">
+          <p className="font-medium text-sm break-words">{recipe.name}</p>
+          <Badge variant="outline" className="text-xs capitalize flex-shrink-0">
             {recipe.category}
           </Badge>
         </div>
-        {recipe.description && <p className="text-xs text-muted-foreground line-clamp-1">{recipe.description}</p>}
+        {recipe.description && <p className="text-xs text-muted-foreground line-clamp-2">{recipe.description}</p>}
       </div>
 
       {showAddButtons && onAddToMeal && (
