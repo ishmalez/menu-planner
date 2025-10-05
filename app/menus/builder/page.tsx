@@ -2,6 +2,7 @@ import { redirect } from "next/navigation"
 import { createClient } from "@/lib/supabase/server"
 import { MenuBuilder } from "@/components/menu-builder"
 import { AppHeader } from "@/components/app-header"
+import { Suspense } from "react"
 
 interface MenuBuilderPageProps {
   searchParams: Promise<{ menuId?: string }>
@@ -52,7 +53,9 @@ export default async function MenuBuilderPage({ searchParams }: MenuBuilderPageP
               : "Build your meal plan by adding recipes to different meal periods"}
           </p>
         </div>
-        <MenuBuilder existingMenu={existingMenu} availableRecipes={recipes || []} />
+        <Suspense fallback={<div className="text-center py-8">Loading menu builder...</div>}>
+          <MenuBuilder existingMenu={existingMenu} availableRecipes={recipes || []} />
+        </Suspense>
       </main>
     </div>
   )
